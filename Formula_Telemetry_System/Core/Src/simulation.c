@@ -1,3 +1,8 @@
+/**
+ * @file    simulation.c
+ * @brief   Donanimsiz testler icin sanal arac (hiz, vites, RPM, TPS) simulasyon implementasyonu.
+ */
+
 #include "simulation.h"
 #include <stddef.h>
 

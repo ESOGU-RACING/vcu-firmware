@@ -1,3 +1,8 @@
+/**
+ * @file    safety.c
+ * @brief   Formula Student T11.8 plausibility, SCS (<0.1V / >3.2V) kontrolu ve error_code uretimi.
+ */
+
 #include "safety.h"
 
 static uint32_t apps_fault_duration_ms = 0U;

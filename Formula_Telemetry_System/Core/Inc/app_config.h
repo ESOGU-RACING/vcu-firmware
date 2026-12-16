@@ -1,3 +1,8 @@
+/**
+ * @file    app_config.h
+ * @brief   VCU firmware merkezi konfigurasyon sabitleri (T11.8, SCS, pedal, simulasyon ve ICD).
+ */
+
 #ifndef INC_APP_CONFIG_H_
 #define INC_APP_CONFIG_H_
 

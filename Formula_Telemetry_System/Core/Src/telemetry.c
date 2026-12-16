@@ -1,3 +1,8 @@
+/**
+ * @file    telemetry.c
+ * @brief   21 baytlik Nextion ICD telemetri paketleme ve Byte 2-16 XOR checksum implementasyonu.
+ */
+
 #include "telemetry.h"
 #include <stddef.h>
 #include <string.h>

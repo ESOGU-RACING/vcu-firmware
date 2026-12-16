@@ -1,3 +1,8 @@
+/**
+ * @file    pedal.c
+ * @brief   APPS pedal sensorleri icin 8 orneklik hareketli ortalama filtresi ve normalizasyon.
+ */
+
 #include "pedal.h"
 #include <string.h>
 

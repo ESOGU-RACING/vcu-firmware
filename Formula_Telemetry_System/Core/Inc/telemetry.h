@@ -1,3 +1,8 @@
+/**
+ * @file    telemetry.h
+ * @brief   21 baytlik Nextion ICD telemetri paketi ve XOR checksum modulu arayuzu.
+ */
+
 #ifndef INC_TELEMETRY_H_
 #define INC_TELEMETRY_H_
 
@@ -29,8 +34,25 @@ typedef struct __attribute__((packed)) {
 extern TelemetryFrame_t tx_telemetry;
 extern uint8_t tx_raw_buf[TELEMETRY_FRAME_SIZE];
 
+/**
+ * @brief  Telemetri paket yapisi, DMA gonderim tamponu ve heartbeat sayacini sifirlar.
+ */
 void Telemetry_Init(void);
+
+/**
+ * @brief  21 baytlik ICD paketinde Byte 2..16 arasinin XOR checksum degerini hesaplar.
+ * @param  frame: Checksum hesaplanacak paket isaretcisi
+ * @retval Hesaplanan 8-bit XOR checksum degeri
+ */
 uint8_t Telemetry_CalculateChecksum(const TelemetryFrame_t *frame);
+
+/**
+ * @brief  Nextion ICD paketini doldurur, checksum ekler ve DMA tamponuna kopyalar.
+ * @param  rpm:   Motor devri (Big-Endian paketlenir)
+ * @param  speed: Arac hizi (km/h)
+ * @param  gear:  Vites bilgisi (0: Bos, 1-6)
+ * @param  tps:   Gaz pedali yuzdesi (0-100)
+ */
 void Telemetry_PrepareFrame(uint16_t rpm, uint8_t speed, uint8_t gear, uint8_t tps);
 
 #endif /* INC_TELEMETRY_H_ */
